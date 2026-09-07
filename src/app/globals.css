@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant rtl (&:where([dir="rtl"], [dir="rtl"] *));
+@custom-variant ltr (&:where([dir="ltr"], [dir="ltr"] *));
+
+/* ── Palette: taken from the real room. Charcoal ceilings, brick, amber lamps, kraft cups. */
+:root {
+  --bg: #f3ebe0;
+  --bg-2: #ebe0d1;
+  --surface: #faf5ee;
+  --surface-2: #e6d9c7;
+  --ink: #1a1310;
+  --ink-2: #3a2e27;
+  --muted: #6f6157;
+  --line: rgba(26, 19, 16, 0.12);
+  --line-strong: rgba(26, 19, 16, 0.28);
+  --brick: #a8532f;
+  --brick-2: #c4693f;
+  --amber: #c98a3c;
+  --amber-2: #e0a95c;
+  --glow: rgba(224, 169, 92, 0.35);
+  --cream: #f3ebe0;
+  --shadow: 0 30px 60px -20px rgba(26, 19, 16, 0.35);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0f0c0a;
+  --bg-2: #171210;
+  --surface: #1b1512;
+  --surface-2: #241c18;
+  --ink: #f3eae0;
+  --ink-2: #d9ccbd;
+  --muted: #a4958a;
+  --line: rgba(243, 234, 224, 0.12);
+  --line-strong: rgba(243, 234, 224, 0.3);
+  --brick: #b8623f;
+  --brick-2: #d07a54;
+  --amber: #e3a85c;
+  --amber-2: #f0be78;
+  --glow: rgba(227, 168, 92, 0.28);
+  --cream: #f3eae0;
+  --shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brick: var(--brick);
+  --color-brick-2: var(--brick-2);
+  --color-amber: var(--amber);
+  --color-amber-2: var(--amber-2);
+  --color-cream: var(--cream);
+  --color-night: #0f0c0a;
+
+  --font-display: var(--font-fraunces), "Georgia", serif;
+  --font-body: var(--font-manrope), system-ui, sans-serif;
+  --font-display-ar: var(--font-amiri), "Amiri", serif;
+  --font-body-ar: var(--font-plex-arabic), "Segoe UI", system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --breakpoint-3xl: 120rem;
+}
+
+html {
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-feature-settings: "ss01", "cv11";
+  overflow-x: clip;
+  transition: background-color 0.6s var(--ease-in-out-quart), color 0.6s var(--ease-in-out-quart);
+}
+
+[dir="rtl"] body {
+  font-family: var(--font-body-ar);
+  letter-spacing: 0 !important;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+}
+[dir="rtl"] .font-display {
+  font-family: var(--font-display-ar);
+  font-variation-settings: normal;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+}
+[dir="rtl"] .font-body {
+  font-family: var(--font-body-ar);
+}
+/* Latin text kept in Latin type even when the page is Arabic (brand name, slogan, prices). */
+.font-latin {
+  font-family: var(--font-display) !important;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+}
+.font-latin-body {
+  font-family: var(--font-body) !important;
+}
+
+::selection {
+  background: var(--amber);
+  color: #0f0c0a;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ── Utilities ─────────────────────────────────────────── */
+@utility container-x {
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+  margin-inline: auto;
+  width: 100%;
+  max-width: 120rem;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+.dark .grain::after {
+  opacity: 0.09;
+}
+
+@utility hairline {
+  border-color: var(--line);
+}
+
+@utility eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--amber);
+}
+[dir="rtl"] .eyebrow {
+  font-family: var(--font-body-ar);
+  letter-spacing: 0;
+  font-size: 0.85rem;
+}
+
+@utility link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -0.15em;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: var(--underline-origin, left);
+  transition: transform 0.5s var(--ease-out-expo);
+}
+[dir="rtl"] .link-underline::after {
+  --underline-origin: right;
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+.mask-fade-t {
+  mask-image: linear-gradient(to top, black 60%, transparent 100%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Warm map treatment so the embed reads as part of the brand. */
+.map-frame iframe {
+  filter: grayscale(1) sepia(0.35) contrast(1.05) brightness(0.92);
+  transition: filter 0.6s var(--ease-in-out-quart);
+}
+.dark .map-frame iframe {
+  filter: invert(0.92) grayscale(1) sepia(0.6) hue-rotate(-10deg) contrast(1.08) brightness(0.85);
+}
+.map-frame:hover iframe {
+  filter: none;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+.animate-marquee {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+[dir="rtl"] .animate-marquee {
+  animation-name: marquee-rtl;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.8); opacity: 0; }
+}
+.pulse-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: pulse-dot 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
+  .pulse-dot::before { animation: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
