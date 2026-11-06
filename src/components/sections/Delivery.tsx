@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Phone } from "lucide-react";
-import { useReducedMotion } from "motion/react";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { cafe } from "@/data/cafe";
 import { placeImages } from "@/data/gallery";
@@ -26,7 +26,7 @@ function CupFallback() {
 
 export function Delivery() {
   const { t } = useLocale();
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
 
   return (
     <section id="delivery" className="grain relative z-10 overflow-hidden bg-night text-cream">

@@ -23,8 +23,8 @@ export function Footer() {
   return (
     <footer className="relative border-t border-line bg-bg-2 text-ink">
       <div className="container-x py-16 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
-          <div className="flex flex-col gap-6">
+        <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+          <div className="flex flex-col gap-6 sm:col-span-2 lg:col-span-4 xl:col-span-1">
             <Logo />
             <p className="max-w-xs text-pretty text-[0.95rem] leading-relaxed text-muted">
               {t.footer.tagline}
@@ -94,7 +94,7 @@ export function Footer() {
                   href={s.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-baseline gap-2 text-ink/85 hover:text-amber"
+                  className="inline-flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-ink/85 hover:text-amber"
                 >
                   <span className="link-underline">{s.label}</span>
                   <span className="font-latin-body text-[0.75rem] text-muted" dir="ltr">

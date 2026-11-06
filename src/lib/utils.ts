@@ -1,7 +1,10 @@
 import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 import type { Locale } from "@/types";
 
-export const cn = (...inputs: ClassValue[]) => clsx(inputs);
+// twMerge lets a className prop override a component's base classes
+// (e.g. "hidden sm:inline-flex" must beat a built-in "inline-flex").
+export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 const ARABIC_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
 

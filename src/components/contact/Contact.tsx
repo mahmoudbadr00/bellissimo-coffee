@@ -117,7 +117,7 @@ export function Contact() {
                     <Input id="phone" label={t.contact.phone} error={errors.phone} type="tel" autoComplete="tel" dir="ltr" {...field("phone")} />
                   </div>
                   <Input id="message" label={t.contact.message} error={errors.message} textarea {...field("message")} />
-                  <div className="flex items-center justify-between gap-4 pt-2">
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                     <p className="text-[0.7rem] text-muted">{cafe.name.en} · Benha</p>
                     <Button type="submit" disabled={status === "sending"} icon={<Send className="size-4" />}>
                       {status === "sending" ? t.contact.sending : t.contact.send}

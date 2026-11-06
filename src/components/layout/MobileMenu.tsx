@@ -61,7 +61,6 @@ export function MobileMenu({ links, onClose }: { links: NavLink[]; onClose: () =
           fill
           sizes="100vw"
           className="object-cover opacity-30"
-          priority={false}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-night/40 via-night/80 to-night" />
       </div>

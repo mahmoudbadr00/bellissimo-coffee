@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { ThemeProvider } from "next-themes";
+import { MotionConfig } from "motion/react";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
 import { SmoothScroll } from "./SmoothScroll";
 import { MenuModalProvider } from "@/components/menu/MenuModalProvider";
@@ -15,11 +16,14 @@ export function Providers({ children }: { children: ReactNode }) {
       storageKey="bellissimo-theme"
       disableTransitionOnChange={false}
     >
-      <LocaleProvider>
-        <SmoothScroll>
-          <MenuModalProvider>{children}</MenuModalProvider>
-        </SmoothScroll>
-      </LocaleProvider>
+      {/* Visitors with reduced motion on get no movement, only fades. */}
+      <MotionConfig reducedMotion="user">
+        <LocaleProvider>
+          <SmoothScroll>
+            <MenuModalProvider>{children}</MenuModalProvider>
+          </SmoothScroll>
+        </LocaleProvider>
+      </MotionConfig>
     </ThemeProvider>
   );
 }

@@ -128,6 +128,20 @@ body {
   font-family: var(--font-body) !important;
 }
 
+/* Grid children default to min-width:auto, so one nowrap row or long word
+   can push a whole column past the viewport on phones. In the base layer so
+   any min-w-* utility still wins. */
+@layer base {
+  .grid > * {
+    min-width: 0;
+  }
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+}
+
 ::selection {
   background: var(--amber);
   color: #0f0c0a;

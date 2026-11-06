@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useRef } from "react";
-import { useMotionValue, useSpring, useReducedMotion } from "motion/react";
+import { useMotionValue, useSpring } from "motion/react";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 /**
  * Magnetic hover: the element eases toward the pointer while hovered.
@@ -10,7 +11,7 @@ import { useMotionValue, useSpring, useReducedMotion } from "motion/react";
  */
 export function useMagnetic(strength = 0.35) {
   const el = useRef<HTMLElement | null>(null);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 220, damping: 18, mass: 0.4 });

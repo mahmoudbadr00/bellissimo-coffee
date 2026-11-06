@@ -86,7 +86,7 @@ export function MenuItemModal({ item, onClose }: { item: MenuItem; onClose: () =
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
-              priority
+              loading="eager"
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-night/60 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-surface/0" />

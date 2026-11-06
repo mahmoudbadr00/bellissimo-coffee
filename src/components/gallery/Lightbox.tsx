@@ -91,7 +91,7 @@ export function Lightbox({
               fill
               sizes="92vw"
               className="pointer-events-none select-none object-contain"
-              priority
+              loading="eager"
             />
           </motion.div>
         </AnimatePresence>

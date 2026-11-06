@@ -3,7 +3,8 @@
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { ArrowDown, ArrowRight, MapPin, Star } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { cafe, highlights } from "@/data/cafe";
@@ -23,7 +24,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 export function Hero() {
   const { t, l, locale } = useLocale();
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
 
@@ -34,7 +35,7 @@ export function Hero() {
   const veil = useTransform(scrollYProgress, [0, 1], [0, 0.7]);
 
   const intro = (delay: number) => ({
-    initial: reduced ? false : { opacity: 0, y: 30 },
+    initial: { opacity: 0, y: 30 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: 1.1, delay, ease },
   });
@@ -54,7 +55,8 @@ export function Hero() {
           src={placeImages.facade}
           alt="Bellissimo Coffee Benha, the brick facade lit at night"
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           sizes="(min-width: 1024px) 46vw, 100vw"
           className="object-cover object-[50%_35%] lg:object-[50%_50%]"
         />

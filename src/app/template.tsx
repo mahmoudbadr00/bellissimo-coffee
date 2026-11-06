@@ -1,11 +1,12 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import type { ReactNode } from "react";
 
 /** Curtain reveal on every route entry: the room's darkness lifting. */
 export default function Template({ children }: { children: ReactNode }) {
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   return (
     <>
       {!reduced && (

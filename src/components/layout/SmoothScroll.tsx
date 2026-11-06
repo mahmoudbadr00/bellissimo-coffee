@@ -2,7 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import Lenis from "lenis";
-import { useReducedMotion } from "motion/react";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 declare global {
   interface Window {
@@ -11,7 +11,7 @@ declare global {
 }
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
     if (reduced) return;
